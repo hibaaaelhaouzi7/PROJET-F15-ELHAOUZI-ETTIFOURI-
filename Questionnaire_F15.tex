@@ -1,0 +1,338 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{\usepackage[english]{babel}}
+\usepackage[a4paper,margin=2cm,top=2.4cm,bottom=2.2cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\newcolumntype{L}[1]{>{\bfseries\raggedright\arraybackslash}p{#1}}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,urlcolor=blue!60!black,linkcolor=black]{hyperref}
+
+\definecolor{navy}{HTML}{1F3864}
+\definecolor{lightnavy}{HTML}{E8EDF6}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------- En-tete et pied de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{navy}{Questionnaire de fin de module}}
+\rhead{\small\textcolor{navy}{Développement et déploiement d'applications intelligentes}}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Titres de section ----------
+\newcommand{\partie}[2]{%
+  \Needspace{3cm}
+  \vspace{8pt}
+  \begin{tcolorbox}[colback=navy,colframe=navy,coltext=white,arc=2pt,boxrule=0pt,
+      left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt]
+    \textbf{\large Partie #1 : #2}
+  \end{tcolorbox}%
+}
+
+% ---------- Zone de reponse : titre, consigne, hauteur ----------
+% \zone{Titre}{Consigne}{Hauteur}
+\newcommand{\zone}[3]{%
+  \begin{tcolorbox}[enhanced,colback=white,colframe=navy!70,boxrule=0.6pt,arc=2pt,
+      title={\textbf{#1}\hfill{\footnotesize\itshape #2}},
+      fonttitle=\small,coltitle=navy,colbacktitle=lightnavy,
+      height=#3,valign=top,nobeforeafter,before skip=4pt,after skip=8pt]
+  \end{tcolorbox}\par
+}
+
+% ---------- Champ sur une ligne ----------
+\newcommand{\champ}[1]{\noindent\textbf{#1}\,\dotfill\par\vspace{2pt}}
+
+% ---------- Cases a cocher ----------
+\newcommand{\case}{$\square$\,}
+
+\begin{document}
+
+% =====================================================
+%                    PAGE DE TITRE
+% =====================================================
+\begin{center}
+  {\Large\bfseries\color{navy} Questionnaire Projet de fin de module}\\[4pt]
+  
+  {\normalsize Projet DS}
+\end{center}
+
+\vspace{2pt}
+\begin{tcolorbox}[colback=lightnavy,colframe=navy!50,boxrule=0.4pt,arc=2pt,left=6pt,right=6pt]
+\textbf{Consignes de remplissage}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]
+  \item Un seul questionnaire par groupe, à remettre avant votre créneau de présentation (15 minutes).
+  \item Répondez de façon précise et concise. Les informations doivent être cohérentes avec votre dépôt GitHub, votre rapport et votre présentation.
+  \item Pour les parties «~recopier~», reprenez le texte tel qu'il figure dans votre rapport, sans le reformuler.
+  \item Tous les liens doivent être \textbf{publics} (accès «~Toute personne disposant du lien~») et testés en navigation privée avant la remise.
+\end{itemize}
+\end{tcolorbox}
+
+\partie{0}{Identification du projet}
+
+\textbf{Titre du projet} : Le moral des ménages annonce-t-il la croissance ?\par
+\textbf{Nom du groupe} : F15 -- Finance 2\par
+\textbf{Membre 1 (nom, prénom, Code Apogé)} : ETTIFOURI Salma -- 25007729\par
+\textbf{Membre 2 (nom, prénom, Code Apogé)} : EL HAOUZI Hiba -- 23009072\par
+\textbf{Membre 3 (nom, prénom, Code Apogé)} : Sans objet (binôme)\par
+
+\textbf{Encadrant: A. Larhlimi} : Pr. Abderrahim Larhlimi\par
+\textbf{Date de remise: 30 mn} : \par
+\textbf{Créneau de présentation (date et heure)} : 08 décembre 2026\par
+
+\vspace{4pt}
+\textbf{Domaine d'application} (cocher) :\quad
+\case Vision par ordinateur \quad
+\case Traitement du langage naturel \quad
+$\boxtimes$ Données tabulaires \quad
+$\boxtimes$ Séries temporelles \quad
+\case Audio / parole \quad
+\case IA générative / agents \quad
+\case Autre : \dotfill
+
+% =====================================================
+\partie{1}{Cahier des charges}
+
+\textit{Recopiez le cahier des charges tel que défini au début du projet. Indiquez ensuite les écarts éventuels.}
+
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={1.1 Cahier des charges (à recopier)},colbacktitle=lightnavy,coltitle=navy]
+Cahier des charges initial non fourni : à recopier avant remise. Objectif documenté dans le rapport : évaluer si la confiance des ménages améliore la prévision de la croissance du PIB réel américain.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={1.2 Écarts avec la version finale},colbacktitle=lightnavy,coltitle=navy]
+Notebook mis en cohérence avec le rapport : SQL, trois modèles et analyse de sensibilité. Interface Streamlit ajoutée à titre de proposition ; déploiement à confirmer.
+\end{tcolorbox}
+
+% =====================================================
+\partie{2}{Problématique}
+
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={2.1 Problématique (à recopier)},colbacktitle=lightnavy,coltitle=navy]
+l’indice UMCSENT observé au trimestre t apporte-t-il une information permettant de mieux prévoir la croissance du PIB réel américain au trimestre t + 1, comparativement à la croissance passée seule ?
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={2.2 Justification et intérêt},colbacktitle=lightnavy,coltitle=navy]
+La solution vise les étudiants et analystes économiques souhaitant mesurer la valeur prédictive de la confiance des consommateurs, sans conclure à une causalité.
+\end{tcolorbox}
+
+% =====================================================
+\partie{3}{Schéma synoptique}
+
+\textit{Insérez le schéma synoptique global de votre solution (dessin à la main, image insérée ou figure \LaTeX/TikZ). Il doit faire apparaître le trajet de la donnée, de la source jusqu'à l'utilisateur final.}
+
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={3.1 Schéma synoptique},colbacktitle=lightnavy,coltitle=navy]
+\begin{center}\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,text width=10cm,minimum height=0.8cm}]\node (a) at (0,0) {1. FRED : UMCSENT et GDPC1 (CSV)};\node (b) at (0,-1.2) {2. SQLite : AVG, LAG, LEAD, JOIN};\node (c) at (0,-2.4) {3. Python : 105 observations, découpage temporel};\node (d) at (0,-3.6) {4. scikit-learn : trois modèles};\node (e) at (0,-4.8) {5. Évaluation : RMSE, MAE, graphiques};\node (f) at (0,-6) {6. Notebook / interface Streamlit proposée};\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);\draw[->] (d)--(e);\draw[->] (e)--(f);\end{tikzpicture}\end{center}
+\end{tcolorbox}
+
+\textbf{3.2 Contenu du schéma} (cocher ce qui est représenté) :\\
+$\boxtimes$ Source(s) de données \quad
+$\boxtimes$ Prétraitement / nettoyage \quad
+$\boxtimes$ Entraînement du modèle \quad
+$\boxtimes$ Évaluation \quad
+\case Modèle déployé \quad
+\case API / back-end \quad
+\case Interface utilisateur \quad
+\case Environnement de déploiement (conteneur, cloud, etc.)
+
+\vspace{6pt}
+\textbf{3.3 Légende des blocs}
+
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{0.9cm}|X|X|X|}
+\hline
+\rowcolor{lightnavy}
+\textbf{N°} & \textbf{Nom du bloc} & \textbf{Rôle} & \textbf{Technologie / outil} \\ \hline
+1 & Sources & Collecte & FRED / CSV \\[6pt] \hline
+2 & Prétraitement & Agrégation et jointure & SQLite \\[6pt] \hline
+3 & Préparation & Découpage temporel & Python \\[6pt] \hline
+4 & Modèles & Entraînement & scikit-learn \\[6pt] \hline
+5 & Évaluation & Erreurs et graphiques & Python \\[6pt] \hline
+6 & Restitution & Consultation & Colab / Streamlit proposé \\[6pt] \hline
+\end{tabularx}
+
+% =====================================================
+\partie{4}{Description du jeu de données (dataset)}
+
+\begin{tabularx}{\linewidth}{|L{5.2cm}|X|}
+\hline
+Nom du dataset & Base F15 : UMCSENT et GDPC1 \\[8pt] \hline
+Source (URL ou producteur) & FRED, Université du Michigan et BEA \\[8pt] \hline
+Licence et droits d'usage & À vérifier auprès des producteurs \\[8pt] \hline
+Type de données & Séries temporelles tabulaires \\[8pt] \hline
+Nombre d'échantillons & 105 observations préparées \\[8pt] \hline
+Nombre de variables (features) & 2 prédicteurs \\[8pt] \hline
+Variable cible et classes & Croissance du PIB à t+1 ; régression continue \\[14pt] \hline
+Répartition entraînement / validation / test & 84 / aucune séparée / 21 \\[8pt] \hline
+Taille sur disque & 16 260 octets (Excel fourni) \\[8pt] \hline
+Données personnelles ou sensibles ? & $\boxtimes$ Non \quad \case Oui, précisez : \\[8pt] \hline
+\end{tabularx}
+
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={4.1 Description du contenu},colbacktitle=lightnavy,coltitle=navy]
+UMCSENT mensuel : janvier 2000 à septembre 2026 (321 observations). GDPC1 trimestriel : 2000 T1 à 2026 T3 (107 observations). Exemple : 2000 T2, confiance 108,77 ; croissance 1,82 pour cent.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={4.2 Prétraitement appliqué},colbacktitle=lightnavy,coltitle=navy]
+Moyenne trimestrielle de trois mois, calcul de croissance par LAG, cible future par LEAD, jointure SQL et suppression des observations sans cible. Pas de normalisation documentée.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={4.3 Qualité, biais et limites du dataset},colbacktitle=lightnavy,coltitle=navy]
+Petit échantillon, chocs de 2020 conservés, révisions du PIB, différence de désaisonnalisation, variables macroéconomiques omises.
+\end{tcolorbox}
+
+% =====================================================
+\partie{5}{Ce que réalise l'application}
+
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={5.1 Résumé de l'application},colbacktitle=lightnavy,coltitle=navy]
+Le programme importe les séries FRED figées au format CSV. SQLite agrège la confiance et calcule la croissance trimestrielle. Python prépare les variables explicatives et la cible future. Trois modèles sont entraînés sur les premières observations. Les dernières observations servent à mesurer RMSE et MAE. Les résultats sont exportés en CSV et visualisés. Une interface Streamlit locale est proposée pour comparer les modèles et les découpages. La solution vise les étudiants et analystes économiques.
+\end{tcolorbox}
+
+\textbf{5.2 Fiche technique}
+
+\begin{tabularx}{\linewidth}{|L{5.2cm}|X|}
+\hline
+Modèle(s) utilisé(s) & Deux régressions linéaires et Gradient Boosting \\[8pt] \hline
+Bibliothèques et frameworks & pandas, NumPy, scikit-learn, SQLite, Matplotlib ; Streamlit proposé \\[8pt] \hline
+Langage(s) de programmation & Python et SQL \\[8pt] \hline
+Métrique(s) d'évaluation & RMSE et MAE \\[8pt] \hline
+Résultats obtenus (valeurs chiffrées) & RMSE : 0,450 ; 0,440 ; 0,594. MAE : 0,366 ; 0,351 ; 0,534. \\[14pt] \hline
+Mode de déploiement & Notebook Colab ; interface locale proposée, non déployée \\[8pt] \hline
+Environnement requis (OS, RAM, GPU) & Python 3, CPU ; RAM minimale non mesurée \\[8pt] \hline
+\end{tabularx}
+
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={5.3 Fonctionnalités démontrables},colbacktitle=lightnavy,coltitle=navy]
+Importer les données, exécuter les requêtes SQL, comparer les trois modèles, afficher les prévisions historiques et tester les découpages 70, 75, 80 et 85 pour cent. Interface locale à tester avant soutenance.
+\end{tcolorbox}
+
+% =====================================================
+\partie{6}{Liens à remettre}
+
+\textit{Chaque lien doit être complet (commençant par \texttt{https://}) et accessible sans connexion.}
+
+\begin{tabularx}{\linewidth}{|L{4.4cm}|X|}
+\hline
+Lien du dépôt GitHub & À compléter après publication \\[18pt] \hline
+Branche ou tag à évaluer & À confirmer \\[8pt] \hline
+Lien Drive public des vidéos & À compléter \\[18pt] \hline
+Lien Drive Démo de l'application & \url{https://colab.research.google.com/drive/1EZjftH-o6sb8wrWlLFwh1QnGEKFZraB2} (version à actualiser) \\[18pt] \hline
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{Autres liens} (à reporter aussi dans le planning de présentation) :
+
+\begin{tabularx}{\linewidth}{|L{4.4cm}|X|}
+\hline
+Lien Drive des exécutables & À compléter si applicable \\[12pt] \hline
+Lien d'installation de l'application & README du dépôt à publier \\[12pt] \hline
+Lien du rapport & À compléter après publication \\[12pt] \hline
+Lien de la présentation & À compléter \\[12pt] \hline
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{Liste de vérification avant remise} :
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt,label=$\square$]
+  \item Tous les liens s'ouvrent en navigation privée, sans demande d'autorisation.
+  \item Le dépôt GitHub contient un \texttt{README} avec les étapes d'installation et d'exécution.
+  \item Le dépôt GitHub contient le code source, le fichier des dépendances et la description du dataset (ou le lien pour l'obtenir).
+  \item Les vidéos sont lisibles, avec un son audible, et montrent l'application en fonctionnement.
+  \item Le dossier de démonstration permet de lancer l'application sans modifier le code.
+\end{itemize}
+
+% =====================================================
+\partie{7}{Bilan de l'expérience}
+
+\textbf{7.1 Atteinte des objectifs}
+
+\begin{tabularx}{\linewidth}{|X|c|c|c|}
+\hline
+\rowcolor{lightnavy}
+\textbf{Objectif ou fonctionnalité du cahier des charges} & \textbf{Atteint} & \textbf{Partiel} & \textbf{Non atteint} \\ \hline
+Préparer les données & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+Comparer trois modèles & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+Évaluer hors échantillon & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+\rule{0pt}{1.6em} & $\square$ & $\square$ & $\square$ \\ \hline
+\rule{0pt}{1.6em} & $\square$ & $\square$ & $\square$ \\ \hline
+\end{tabularx}
+
+\vspace{8pt}
+\textbf{7.2 Répartition du travail}
+
+\begin{tabularx}{\linewidth}{|p{4.5cm}|X|c|}
+\hline
+\rowcolor{lightnavy}
+\textbf{Membre} & \textbf{Tâches réalisées} & \textbf{Part (\%)} \\ \hline
+ETTIFOURI Salma & À confirmer & -- \\ \hline
+EL HAOUZI Hiba & À confirmer & -- \\ \hline
+\rule{0pt}{2.2em} & & \\ \hline
+\rule{0pt}{2.2em} & & \\ \hline
+\end{tabularx}
+
+\vspace{8pt}
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={7.3 Difficultés rencontrées et solutions},colbacktitle=lightnavy,coltitle=navy]
+Difficultés techniques identifiables : fréquences différentes, alignement temporel, chocs économiques. Solutions : agrégation trimestrielle, cible décalée et séparation chronologique. Retour personnel du groupe à confirmer.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={7.4 Ce qui a bien fonctionné},colbacktitle=lightnavy,coltitle=navy]
+La reproduction des résultats du rapport et la comparaison sur plusieurs découpages constituent des points forts techniques.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={7.5 Compétences acquises},colbacktitle=lightnavy,coltitle=navy]
+Compétences mobilisées : SQL, Python, séries temporelles, régression, évaluation et interprétation économique. Acquis personnels à confirmer.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={7.6 Limites de la solution et pistes d'amélioration},colbacktitle=lightnavy,coltitle=navy]
+Test de 21 observations, gain modeste, absence de test de significativité, révisions des données. Améliorations : ALFRED, validation glissante et variables supplémentaires.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={7.7 Ce que vous feriez différemment},colbacktitle=lightnavy,coltitle=navy]
+Proposition à valider : intégrer les millésimes historiques et une validation temporelle répétée dès le début.
+\end{tcolorbox}
+
+\Needspace{5cm}
+\textbf{7.8 Auto-évaluation} (entourer ou cocher, de 1 = très faible à 5 = excellent) :
+
+\begin{tabularx}{\linewidth}{|X|c|c|c|c|c|}
+\hline
+\rowcolor{lightnavy}
+\textbf{Critère} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+Qualité technique du projet & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
+Qualité des données et de l'évaluation & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
+Travail d'équipe & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
+Respect des délais & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
+Satisfaction globale & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
+\end{tabularx}
+
+\vspace{8pt}
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={7.9 Commentaires libres},colbacktitle=lightnavy,coltitle=navy]
+À compléter par le binôme.
+\end{tcolorbox}
+
+% =====================================================
+\partie{8}{Déclaration}
+
+\textbf{Sources et outils d'IA générative utilisés} (le cas échéant, préciser pour quelles tâches) :
+
+\begin{tcolorbox}[colback=white,colframe=navy!70,title={8.1 Déclaration d'usage},colbacktitle=lightnavy,coltitle=navy]
+ChatGPT : aide à la mise en cohérence du code et à la rédaction du questionnaire. Les trois résultats principaux ont été reproduits sur les données fournies. Autres usages et validation finale à confirmer par le binôme.
+\end{tcolorbox}
+
+\case Nous certifions que les informations de ce questionnaire sont exactes et que le travail présenté est celui de notre groupe.
+
+\vspace{14pt}
+\begin{tabularx}{\linewidth}{XXX}
+\textbf{Date :} \dotfill & \textbf{Nom du représentant :} \dotfill & \textbf{Signature :} \dotfill \\
+\end{tabularx}
+
+\end{document}
